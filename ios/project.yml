@@ -2,14 +2,14 @@ name: PhotoSweep
 options:
   bundleIdPrefix: com.local
   deploymentTarget:
-    iOS: "12.0"
+    iOS: "12.2"
   createIntermediateGroups: true
 
 targets:
   PhotoSweep:
     type: application
     platform: iOS
-    deploymentTarget: "12.0"
+    deploymentTarget: "12.2"
     sources:
       - path: Sources
       - path: Resources
@@ -30,11 +30,13 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.local.photosweep
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_VERSION: "5.0"
-        CODE_SIGN_IDENTITY: ""
+        IPHONEOS_DEPLOYMENT_TARGET: "12.2"
+        CODE_SIGN_IDENTITY: "-"
         CODE_SIGNING_REQUIRED: "NO"
-        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_ALLOWED: "YES"
+        CODE_SIGN_INJECT_BASE_ENTITLEMENTS: "NO"
+        ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: "NO"
         ENABLE_BITCODE: "NO"
-        IPHONEOS_DEPLOYMENT_TARGET: "12.0"
 
 schemes:
   PhotoSweep:
