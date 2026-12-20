@@ -32,15 +32,21 @@ jobs:
           cd ios
           xcodebuild -project PhotoSweep.xcodeproj -scheme PhotoSweep -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
 
+      - name: Ad-hoc sign
+        run: |
+          cd ios
+          APP="build/Build/Products/Release-iphoneos/PhotoSweep.app"
+          codesign --force --sign - --timestamp=none "$APP" || echo "codesign failed, continue"
+          echo "--- codesign info ---"
+          codesign -dv "$APP" 2>&1 | head -8 || true
+          codesign --verify --verbose=2 "$APP" 2>&1 | head -5 || true
+
       - name: Verify bundle
         run: |
           cd ios
           APP="build/Build/Products/Release-iphoneos/PhotoSweep.app"
-          echo "--- app contents ---"
           ls -la "$APP"
-          echo "--- Frameworks (should be absent) ---"
           ls "$APP/Frameworks" 2>/dev/null || echo "no Frameworks - good"
-          echo "--- Info.plist min OS ---"
           /usr/libexec/PlistBuddy -c "Print :MinimumOSVersion" "$APP/Info.plist" || true
 
       - name: Package IPA
